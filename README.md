@@ -53,56 +53,12 @@ Do not lazy load this one. Load it early.
 }}
 ```
 
-Change the `sizes` value to match how wide the image really shows in your layout.
+Rules to follow:
+- Use `fetchpriority: 'high'` only on the main image at the top of the page, and only on one image per page. Never use it together with lazy loading.
+- Always set `sizes` on images that show at the top of the page.
+- Four to six widths are usually enough. Too many widths can hurt caching.
+- Change the `sizes` value to match how wide the image really shows in your layout.
 
 ## Step 4: Stop the page from jumping
 
-- Always give images a width and height, or a fixed aspect ratio.
-- Reserve space for banners and sliders.
-- Avoid adding images late with scripts.
-
-## Step 5: Reduce what loads at the start
-
-- Load only the first slide of a slider at the start.
-- Lazy load images below the fold.
-- Limit how many products show per page on collection pages.
-- Remove image-heavy sections you do not need.
-
-## Test after each change
-
-1. Preview the page on your theme copy.
-2. Check the page on mobile and desktop.
-3. Run PageSpeed Insights and compare with your starting notes.
-
-Lab scores and real user data can differ. Check both.
-
-## Safe workflow
-
-Never edit your live theme first.
-
-1. Duplicate the live theme.
-2. Make changes on the copy.
-3. Test before and after.
-4. Publish only after the store owner approves.
-
-Theme code differs from store to store. Shopify filters and settings can change over time. Check each snippet against your own theme and the Shopify developer docs before you use it.
-
-## Image checklist
-
-```
-Hero image resized and not lazy loaded
-Other images lazy loaded
-Images have width and height
-Sizes and widths set in image tags
-No oversized files uploaded
-Sliders load only the first slide first
-Alt text added to key images
-Tested on mobile and desktop
-```
-
-## Want help with your store images?
-
-I fix slow Shopify stores on a theme copy, so your live store stays safe.
-
-Message me on Upwork with your store link:
-https://www.upwork.com/freelancers/~0146d6116bf5ce755f
+- `image_tag` adds width and height for you. If your theme builds image t
